@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلب الآن - بسيسة الصكلي | Bsissa Sakli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        .form-input:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
+        .hero-gradient { background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-4">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/647253039_1932826293999014_7132252442167317926_n-k9fGLfuHP15jEuv04zuqv2pWFITDa7.jpg" 
+                         alt="Bsissa Sakli Logo" 
+                         class="w-14 h-14 rounded-full object-cover border-2 border-amber-600">
+                    <div>
+                        <h1 class="text-xl font-bold text-amber-800">بسيسة الصكلي</h1>
+                        <p class="text-sm text-gray-500">Depuis 1998</p>
+                    </div>
+                </a>
+                <a href="index.html" class="flex items-center gap-2 text-amber-600 hover:text-amber-700 font-semibold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    العودة للمتجر
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="hero-gradient text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-2">نموذج الطلب</h2>
+            <p class="text-lg opacity-90">أكمل بياناتك لإتمام طلبك</p>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Order Summary Card -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 pb-4 border-b">ملخص الطلب</h3>
+                            
+                            <div id="selectedProductDisplay" class="mb-6">
+                                <div class="bg-amber-50 rounded-xl p-4 text-center">
+                                    <svg class="w-12 h-12 text-amber-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                    </svg>
+                                    <p class="text-gray-500 text-sm">اختر منتجاً من القائمة</p>
+                                </div>
+                            </div>
+
+                            <div id="productDetails" class="hidden mb-6">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <img id="productImage" src="" alt="" class="w-20 h-20 rounded-xl object-cover">
+                                    <div>
+                                        <h4 id="productName" class="font-bold text-gray-800"></h4>
+                                        <p class="text-sm text-gray-500">330 غرام</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-t pt-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">الكمية:</span>
+                                    <span id="quantityDisplay" class="font-semibold">1</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">سعر الوحدة:</span>
+                                    <span id="unitPriceDisplay" class="font-semibold">-- دينار</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">التوصيل:</span>
+                                    <span class="font-semibold text-green-600">7 دينار</span>
+                                </div>
+                                <div class="border-t mt-4 pt-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-lg font-bold text-gray-800">المجموع:</span>
+                                        <span id="totalPrice" class="text-2xl font-bold text-amber-600">-- دينار</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">معلومات الطلب</h3>
+                            
+                            <form id="orderForm" class="space-y-6">
+                                <!-- Product Selection -->
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">
+                                        المنتج المطلوب <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="productSelect" name="product" required
+                                            class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition">
+                                        <option value="">-- اختر المنتج --</option>
+                                        <option value="بسيسة دبي" data-price="18" data-image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/646377897_981328540943236_4292507407099388146_n-OXjfUhZZgg5XWaAB8pYJNb22gGWkUA.jpg">بسيسة دبي - 18 دينار</option>
+                                        <option value="بسيسة فيريرو روشيه" data-price="16" data-image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/649393062_777477265044973_3155067513879209784_n-znLtHFMqoeVqQ6PkUsvz0tMND0bCn3.jpg">بسيسة فيريرو روشيه - 16 دينار</option>
+                                        <option value="بسيسة بسكويت نوار" data-price="14" data-image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/647144076_1613701833182591_8760323646747873434_n-Czgo49AJOl5zNJV3kFZAjNkv5FoWY4.jpg">بسيسة بسكويت نوار - 14 دينار</option>
+                                        <option value="بسيسة سبيكولوز" data-price="14" data-image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/626667964_2160278314783678_3678073127247311296_n-nOcT79cEpmouufNcCWYjkSTuL7cTxQ.jpg">بسيسة سبيكولوز - 14 دينار</option>
+                                        <option value="بسيسة فرامبواز" data-price="14" data-image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/644262961_2014969866033434_3217336628869764706_n-x0Afm9mx3XC3N3ZCKhFlqElR4nq4A4.jpg">بسيسة فرامبواز - 14 دينار</option>
+                                    </select>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">
+                                        الكمية <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" id="decreaseQty" 
+                                                class="w-12 h-12 bg-gray-100 rounded-xl text-xl font-bold text-gray-600 hover:bg-gray-200 transition">-</button>
+                                        <input type="number" id="quantity" name="quantity" value="1" min="1" max="10" readonly
+                                               class="w-20 text-center px-4 py-3 border-2 border-gray-200 rounded-xl font-bold text-xl">
+                                        <button type="button" id="increaseQty" 
+                                                class="w-12 h-12 bg-amber-600 rounded-xl text-xl font-bold text-white hover:bg-amber-700 transition">+</button>
+                                    </div>
+                                </div>
+
+                                <hr class="my-6">
+
+                                <h4 class="text-xl font-bold text-gray-800 mb-4">معلومات التوصيل</h4>
+
+                                <!-- Full Name -->
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">
+                                        الاسم الكامل <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" name="fullName" required placeholder="أدخل اسمك الكامل"
+                                           class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition">
+                                </div>
+
+                                <!-- Phone Number -->
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">
+                                        رقم الهاتف <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="tel" name="phone" required placeholder="مثال: 96409783"
+                                           class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition" dir="ltr">
+                                </div>
+
+                                <!-- Address -->
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">
+                                        العنوان الكامل <span class="text-red-500">*</span>
+                                    </label>
+                                    <textarea name="address" required rows="3" 
+                                              placeholder="أدخل عنوانك بالتفصيل (الولاية، المدينة، الشارع...)"
+                                              class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition resize-none"></textarea>
+                                </div>
+
+                                <!-- Notes -->
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">
+                                        ملاحظات إضافية
+                                    </label>
+                                    <textarea name="notes" rows="2" 
+                                              placeholder="أي ملاحظات خاصة بالطلب (اختياري)"
+                                              class="form-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none transition resize-none"></textarea>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" 
+                                        class="w-full bg-amber-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-amber-700 transition transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    تأكيد الطلب
+                                </button>
+
+                                <p class="text-center text-gray-500 text-sm">
+                                    سيتم التواصل معك لتأكيد الطلب عبر الهاتف
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">تم استلام طلبك بنجاح!</h3>
+            <p class="text-gray-600 mb-6">شكراً لك! سنتواصل معك قريباً لتأكيد الطلب.</p>
+            <div class="flex gap-4">
+                <a href="index.html" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition">
+                    العودة للمتجر
+                </a>
+                <button onclick="closeModal()" class="flex-1 bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition">
+                    طلب آخر
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/647253039_1932826293999014_7132252442167317926_n-k9fGLfuHP15jEuv04zuqv2pWFITDa7.jpg" 
+                         alt="Bsissa Sakli" 
+                         class="w-12 h-12 rounded-full">
+                    <span class="font-bold">بسيسة الصكلي</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span dir="ltr">+216 96 409 783</span>
+                </div>
+                <p class="text-gray-400 text-sm">© 2024 جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const productParam = urlParams.get('product');
+        const priceParam = urlParams.get('price');
+        const qtyParam = urlParams.get('qty');
+
+        // DOM Elements
+        const productSelect = document.getElementById('productSelect');
+        const quantityInput = document.getElementById('quantity');
+        const decreaseBtn = document.getElementById('decreaseQty');
+        const increaseBtn = document.getElementById('increaseQty');
+        const orderForm = document.getElementById('orderForm');
+        const successModal = document.getElementById('successModal');
+
+        // Display elements
+        const selectedProductDisplay = document.getElementById('selectedProductDisplay');
+        const productDetails = document.getElementById('productDetails');
+        const productImage = document.getElementById('productImage');
+        const productName = document.getElementById('productName');
+        const quantityDisplay = document.getElementById('quantityDisplay');
+        const unitPriceDisplay = document.getElementById('unitPriceDisplay');
+        const totalPriceDisplay = document.getElementById('totalPrice');
+
+        const deliveryFee = 7;
+        let currentPrice = 0;
+
+        // Pre-select product and quantity from URL
+        if (productParam) {
+            const options = productSelect.options;
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].value === productParam) {
+                    productSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        
+        // Pre-set quantity from URL
+        if (qtyParam && parseInt(qtyParam) >= 1 && parseInt(qtyParam) <= 10) {
+            quantityInput.value = qtyParam;
+        }
+        
+        // Update display after pre-selection
+        if (productParam) {
+            updateProductDisplay();
+        }
+
+        // Product selection change
+        productSelect.addEventListener('change', updateProductDisplay);
+
+        function updateProductDisplay() {
+            const selectedOption = productSelect.options[productSelect.selectedIndex];
+            
+            if (selectedOption.value) {
+                currentPrice = parseInt(selectedOption.dataset.price);
+                const imageUrl = selectedOption.dataset.image;
+                
+                selectedProductDisplay.classList.add('hidden');
+                productDetails.classList.remove('hidden');
+                
+                productImage.src = imageUrl;
+                productImage.alt = selectedOption.value;
+                productName.textContent = selectedOption.value;
+                unitPriceDisplay.textContent = currentPrice + ' دينار';
+                
+                updateTotal();
+            } else {
+                selectedProductDisplay.classList.remove('hidden');
+                productDetails.classList.add('hidden');
+                unitPriceDisplay.textContent = '-- دينار';
+                totalPriceDisplay.textContent = '-- دينار';
+                currentPrice = 0;
+            }
+        }
+
+        // Quantity controls
+        decreaseBtn.addEventListener('click', () => {
+            let qty = parseInt(quantityInput.value);
+            if (qty > 1) {
+                quantityInput.value = qty - 1;
+                updateTotal();
+            }
+        });
+
+        increaseBtn.addEventListener('click', () => {
+            let qty = parseInt(quantityInput.value);
+            if (qty < 10) {
+                quantityInput.value = qty + 1;
+                updateTotal();
+            }
+        });
+
+        function updateTotal() {
+            const qty = parseInt(quantityInput.value);
+            quantityDisplay.textContent = qty;
+            
+            if (currentPrice > 0) {
+                const total = (currentPrice * qty) + deliveryFee;
+                totalPriceDisplay.textContent = total + ' دينار';
+            }
+        }
+
+        // IMPORTANT: Replace this URL with your Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+
+        // Form submission
+        orderForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = orderForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin w-6 h-6" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                جاري إرسال الطلب...
+            `;
+            
+            // Collect form data
+            const formData = new FormData(orderForm);
+            const qty = parseInt(quantityInput.value);
+            const total = (currentPrice * qty) + deliveryFee;
+            
+            const orderData = {
+                date: new Date().toLocaleString('ar-TN', { timeZone: 'Africa/Tunis' }),
+                product: formData.get('product'),
+                quantity: qty,
+                unitPrice: currentPrice,
+                deliveryFee: deliveryFee,
+                totalPrice: total,
+                fullName: formData.get('fullName'),
+                phone: formData.get('phone'),
+                address: formData.get('address'),
+                notes: formData.get('notes') || ''
+            };
+            
+            try {
+                // Send data to Google Sheets
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                
+                // Show success modal
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+                
+                // Reset form
+                orderForm.reset();
+                quantityInput.value = 1;
+                selectedProductDisplay.classList.remove('hidden');
+                productDetails.classList.add('hidden');
+                unitPriceDisplay.textContent = '-- دينار';
+                totalPriceDisplay.textContent = '-- دينار';
+                quantityDisplay.textContent = '1';
+                currentPrice = 0;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('حدث خطأ في إرسال الطلب. يرجى المحاولة مرة أخرى.');
+            } finally {
+                // Restore button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        function closeModal() {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
